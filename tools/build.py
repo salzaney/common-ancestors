@@ -91,9 +91,9 @@ def block_html(meta, intro, tracks):
         f'<div class="track"><h3>{esc(h)}</h3><p>{esc(b)}</p></div>' for h, b in tracks
     )
     player = (
-        f'<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={lst}" '
+        f'<div class="player"><iframe src="https://www.youtube.com/embed/videoseries?list={lst}" '
         f'title="{esc(meta.get("title", "Playlist"))}" loading="lazy" '
-        f'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
+        f'allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
         if lst else ""
     )
     return f"""
@@ -103,6 +103,7 @@ def block_html(meta, intro, tracks):
     <summary><span class="bt">{esc(meta.get('title', ''))}</span></summary>
     <div class="body">
       <p class="fnl">{esc(meta.get('type', '') or 'Music')}</p>
+      {f'<p class="yt"><a href="https://www.youtube.com/playlist?list={lst}" target="_blank" rel="noopener">Open the playlist on YouTube</a></p>' if lst else ''}
       <p class="intro">{esc(intro)}</p>
       {rows}
     </div>
@@ -124,12 +125,12 @@ def build_chapter(ch, following):
 
     def video(m):
         vid = m.group(1)
-        return (f'<div class="diag"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" '
-                f'title="Video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>')
+        return (f'<div class="diag"><div class="player"><iframe src="https://www.youtube.com/embed/{vid}" '
+                f'title="Video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>')
     body = re.sub(r"<p>\s*https?://(?:youtu\.be/|www\.youtube\.com/watch\?v=)([\w-]{11})[^<\s]*\s*</p>", video, body)
     def playlist(m):
-        return (f'<div class="diag"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={m.group(1)}" '
-                f'title="Playlist" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>')
+        return (f'<div class="diag"><div class="player"><iframe src="https://www.youtube.com/embed/videoseries?list={m.group(1)}" '
+                f'title="Playlist" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>')
     body = re.sub(r"<p>\s*https?://(?:www\.)?youtube\.com/playlist\?list=([\w-]+)[^<\s]*\s*</p>", playlist, body)
 
     # Each block closes the section whose heading contains its `after` words.

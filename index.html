@@ -16,17 +16,7 @@
     <h1>Common Ancestors</h1>
     <p class="meta">Published chapters</p>
   </section>
-  <ol class="toc" id="toc"></ol>
+  <ol class="toc"><li><a href="13-ecological-succession.html"><span class="n">13</span><span><span class="t">Ecological Succession</span><span class="y">1976–1983 · v2</span></span></a></li></ol>
 </main>
-<script>
-{
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  fetch('chapters.json').then(r => r.json()).then(list => {
-    document.getElementById('toc').innerHTML = list.map(c =>
-      `<li><a href="chapter.html?c=${encodeURIComponent(c.slug)}"><span class="n">${esc(c.num)}</span><span><span class="t">${esc(c.title)}</span><span class="y">${esc(c.years)} · ${esc(c.version)}</span></span></a></li>`
-    ).join('');
-  });
-}
-</script>
 </body>
 </html>

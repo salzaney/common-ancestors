@@ -51,6 +51,10 @@ details.block .bt{display:block;font:600 20px/1.3 Jost,system-ui,sans-serif;colo
 .block .intro{margin:0}
 .diag .player{position:relative;aspect-ratio:16/9;margin:0 0 12px;border-radius:4px;overflow:hidden;background:#000}
 .diag .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* open playlist: the player sticks under the site bar while the notes scroll beneath it, until the block ends */
+@media (min-height:560px){
+.dblock:has(details.block[open]) .player{position:sticky;top:calc(var(--barh,50px) + 10px);z-index:5;box-shadow:0 -10px 0 0 var(--bg)}
+}
 .block .yt{font:13px/1.4 var(--sans);color:var(--soft);margin:0 0 8px}
 .block .track{border-top:1px solid #e2e2df;padding-top:16px;margin-top:16px}
 .block .track h3{font:600 16px/1.4 Jost,system-ui,sans-serif;margin:0 0 6px;color:#222221}

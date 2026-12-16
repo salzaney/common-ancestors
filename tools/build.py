@@ -41,6 +41,9 @@ VIEW_JS = """<script>
     modes.forEach(function(m){root.classList.remove('v-'+m)});root.classList.add('v-'+b.dataset.view);
     try{localStorage.setItem('ca-view',b.dataset.view)}catch(e){}sync();});});
   sync();
+  var bar=document.querySelector('.bar');
+  function barh(){if(bar)root.style.setProperty('--barh',bar.offsetHeight+'px');}
+  barh();window.addEventListener('resize',barh);
 })();
 </script>"""
 

@@ -74,8 +74,9 @@ def build_chapter(ch):
     body = markdown.markdown(md, extensions=["extra"])
 
     # Field notes: the italic paragraphs before the first rule.
-    first_hr = body.find("<hr")
-    notes, rest = body[:first_hr], body[first_hr:]
+    cuts = [i for i in (body.find("<hr"), body.find("<h2")) if i >= 0]
+    first = min(cuts) if cuts else 0
+    notes, rest = body[:first], body[first:]
     notes = re.sub(r"<p><em>(.*?)</em></p>", r"<p>\1</p>", notes, flags=re.S)
     body = f'<div class="notes">{notes}</div>{rest}'
 

@@ -1,0 +1,12 @@
+[
+  {
+    "num": 13,
+    "slug": "13-ecological-succession",
+    "title": "Ecological Succession",
+    "years": "1976–1983",
+    "version": "v2",
+    "published": "2026-12-15",
+    "file": "chapters/13-ecological-succession.md",
+    "blocks": ["blocks/1301.md"]
+  }
+]

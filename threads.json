@@ -1,6 +1,7 @@
 [
   {"id": "the-one", "name": "The One", "genres": "Jazz, funk and disco", "chapters": [1, 2, 3]},
   {"id": "the-offbeat", "name": "The Offbeat", "genres": "Reggae", "chapters": [1, 2, 3, 5, 13]},
-  {"id": "the-long-straight", "name": "The Long Straight", "genres": "Krautrock, post-punk, house, techno and drum and bass", "chapters": [1, 2, 3, 4]},
+  {"id": "the-long-straight", "name": "The Long Straight", "genres": "Krautrock, post-punk and synth-pop", "chapters": [1, 2, 3, 4]},
+  {"id": "the-straight-beat", "name": "The Straight Beat", "genres": "Disco, house, techno and drum and bass", "chapters": [1, 2, 3]},
   {"id": "the-break", "name": "The Break", "genres": "Hip-hop", "chapters": [1, 2, 3]}
 ]

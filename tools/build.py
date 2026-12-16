@@ -1,3 +1,5 @@
+import os
+import hashlib
 """Build the reader site's chapter pages as finished HTML.
 
 Run from the repository root:  python3 tools/build.py
@@ -11,6 +13,7 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 esc = html.escape
 
+CSSV = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','site.css'),'rb').read()).hexdigest()[:8]
 HEAD = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +23,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Jost:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={cssv}">
 <script>try{{var v=localStorage.getItem("ca-view")||(localStorage.getItem("ca-blocks")==="off"?"text":"both");document.documentElement.classList.add("v-"+v)}}catch(e){{document.documentElement.classList.add("v-both")}}</script>
 </head>
 <body>
@@ -161,7 +164,7 @@ def build_chapter(ch, following):
     else:
         right = '<a class="next" href="./">Contents</a>'
         bottom = '<a class="nextbtn" href="./">Back to contents</a>'
-    page = HEAD.format(title=f"{esc(ch['title'])} · Common Ancestors", right=f'<div class="barr">{VIEW}{right}</div>')
+    page = HEAD.format(cssv=CSSV, title=f"{esc(ch['title'])} · Common Ancestors", right=f'<div class="barr">{VIEW}{right}</div>')
     page += f"""<main class="wrap">
   <section class="head">
     <p class="kicker">Chapter {ch['num']}</p>
@@ -199,7 +202,7 @@ def build_index(chapters, threads):
         thr += (f'<details class="thread" id="{esc(th["id"])}"><summary><h2>{esc(th["name"])}</h2>'
                 f'<p class="meta">{esc(th["genres"])} · {len(nums)} chapters</p></summary><ol class="toc">{items}</ol></details>')
     first = chapters[0]["slug"] if chapters else ""
-    page = HEAD.format(title="Common Ancestors", right=f'<a class="next" href="{esc(first)}.html">Start →</a>')
+    page = HEAD.format(cssv=CSSV, title="Common Ancestors", right=f'<a class="next" href="{esc(first)}.html">Start →</a>')
     page += f"""<main class="wrap">
   <section class="head">
     <p class="kicker">The Transatlantic Recombination</p>

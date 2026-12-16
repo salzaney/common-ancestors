@@ -72,3 +72,26 @@ details.block>summary small{display:block;font-weight:400;color:var(--soft);font
 .nextbtn{display:block;border:1px solid var(--ink);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--ink);font:600 16px/1.35 var(--sans)}
 .nextbtn span{display:block;font:400 22px/1.3 var(--serif);margin-top:4px}
 .nextbtn:hover{background:var(--panel)}
+
+/* Blocks on/off */
+.noblocks .dblock{display:none}
+.bar .r{display:flex;align-items:center;gap:14px}
+.tog{font:600 13px/1 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;cursor:pointer}
+.tog[aria-pressed="false"]{color:var(--soft);background:transparent}
+
+/* Contents tabs */
+.tabs{display:flex;gap:4px;margin:36px 0 0;border-bottom:1px solid var(--rule)}
+.tabs button{font:600 15px/1 var(--sans);background:none;border:0;border-bottom:2px solid transparent;color:var(--soft);padding:12px 14px 12px 0;margin-right:10px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.lede{font:15px/1.5 var(--sans);color:var(--soft);margin:20px 0 0}
+.panel .toc{margin-top:16px}
+.thread{margin-top:48px}
+.thread h2,.bch{font:700 26px/1.2 var(--serif);margin:0 0 4px}
+.thread .toc{margin:16px 0 0}
+.panel{padding-bottom:96px}
+.panel .toc{margin-bottom:0}
+.bch{margin-top:48px}
+.bch small{display:block;font:14px/1.4 var(--sans);color:var(--soft);margin-top:4px}
+.bch a{color:var(--ink);text-decoration:none}
+.blocks-only .bch{margin-top:72px}
+.blocks-only .bch:first-child{margin-top:8px}

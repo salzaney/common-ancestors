@@ -7,9 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem("ca-blocks")==="off")document.documentElement.classList.add("noblocks")}catch(e){}</script>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a href="./">Common Ancestors</a><a class="next" href="./">Contents</a></div></header>
+<header class="bar"><div class="wrap"><a href="./">Common Ancestors</a><span class="r"><button class="tog" type="button" data-tog aria-pressed="true">Blocks</button><a class="next" href="./">Contents</a></span></div></header>
 <main class="wrap">
   <section class="head">
     <p class="kicker">Chapter 13</p>
@@ -75,7 +76,7 @@
 <p>The crowd picked the hits now. A young singer called Eek-A-Mouse had tried singing the ordinary way, and "it didn't sell," he said, "so I decide to just stop sing and build a style — to sing just like no man." When he took the new style to the producer Joe Gibbs, Gibbs "didn't like the style." Eek-A-Mouse kept singing it at dances anyway, "and the crowd always cheer," so he gave it to Junjo Lawes, who put it out "and get a number one in four weeks." Junjo went to the dances himself to listen, and when he heard a toaster on a sound, Yellowman remembered, "he would say 'That is the music I want!'" Now the producer followed the dance.</p>
 <p>What the Radics left behind was a riddim built for the mic from the first take: simple enough to sing on one hearing, open enough for any voice to ride, cheap enough to cut by the dozen.</p>
 
-<div class="diag">
+<div class="diag dblock" id="b1301">
   <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQGd2wDBvCVfiIm-gqxJAcucWbiv-r51_" title="Channel One Studios • 1979–1981" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
   <details class="block">
     <summary><span>Channel One Studios • 1979–1981</span></summary>
@@ -127,6 +128,27 @@
   </article>
   <nav class="pager"><a class="nextbtn" href="./">Back to contents</a></nav>
 </main>
-
+<script>window.CA_NUM=13;window.CA_THREADS=[{"id": "the-one", "name": "The One", "genres": "Jazz, funk and disco", "chapters": [1, 2, 3]}, {"id": "the-offbeat", "name": "The Offbeat", "genres": "Reggae", "chapters": [1, 2, 3, 5, 13]}, {"id": "the-long-straight", "name": "The Long Straight", "genres": "Krautrock and post-punk", "chapters": [1, 2, 3, 4]}, {"id": "the-break", "name": "The Break", "genres": "Hip-hop", "chapters": [1, 2, 3]}, {"id": "house-techno", "name": "House and Techno", "genres": "House, techno and drum and bass", "chapters": [1, 2, 3]}];window.CA_SLUGS={"1": {"slug": "01-natural-selection", "title": "Natural Selection"}, "2": {"slug": "02-progenitors-1927-1949", "title": "Progenitors"}, "3": {"slug": "03-progenitors-1950-1972", "title": "Progenitors"}, "4": {"slug": "04-parallel-evolution", "title": "Parallel Evolution"}, "5": {"slug": "05-phenotypic-plasticity", "title": "Phenotypic Plasticity"}, "13": {"slug": "13-ecological-succession", "title": "Ecological Succession"}};</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  function sync(){var off=root.classList.contains('noblocks');
+    document.querySelectorAll('[data-tog]').forEach(function(b){b.setAttribute('aria-pressed',off?'false':'true');b.textContent=off?'Blocks off':'Blocks on';});}
+  document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
+    root.classList.toggle('noblocks');try{localStorage.setItem('ca-blocks',root.classList.contains('noblocks')?'off':'on')}catch(e){}sync();});});
+  sync();
+  var T=window.CA_THREADS, num=window.CA_NUM, S=window.CA_SLUGS;
+  if(!T||num===undefined)return;
+  var id=new URLSearchParams(location.search).get('t'); if(!id)return;
+  var th=T.filter(function(x){return x.id===id})[0]; if(!th)return;
+  var i=th.chapters.indexOf(num); if(i<0)return;
+  var nx=th.chapters[i+1], href, label;
+  if(nx!==undefined&&S[nx]){href=S[nx].slug+'.html?t='+id;label='Chapter '+nx+': '+S[nx].title;}
+  else{href='./#threads';label=null;}
+  document.querySelectorAll('a.next').forEach(function(a){a.href=href;a.title=label||'Contents';a.textContent=label?'Next \u2192':'Contents';});
+  document.querySelectorAll('a.nextbtn').forEach(function(a){a.href=href;a.innerHTML=label?'Next <span></span>':'Back to the threads';if(label)a.querySelector('span').textContent=label;});
+  var k=document.querySelector('.kicker'); if(k)k.textContent+=' \u00b7 '+th.name;
+})();
+</script>
 </body>
 </html>

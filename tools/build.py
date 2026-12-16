@@ -204,8 +204,6 @@ def build_index(chapters, threads):
     <button type="button" role="tab" data-tab="chapters">Chapters</button>
     <button type="button" role="tab" data-tab="threads">Threads</button>
   </div>
-  <p class="step">Show</p>
-  {VIEW}
   <div class="panel" data-panel="chapters"><p class="lede">In the order the book is written: one evolutionary mechanism per chapter.</p><ol class="toc">{chap}</ol></div>
   <div class="panel" data-panel="threads"><p class="lede">Follow one lineage from its roots. Each thread is the same chapters, read in order, keeping only the ones that carry it.</p>{thr}</div>
 </main>
@@ -221,7 +219,6 @@ def build_index(chapters, threads):
   if(document.getElementById(h))document.getElementById(h).scrollIntoView();
 }})();
 </script>
-{VIEW_JS}
 </body>
 </html>
 """

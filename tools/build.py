@@ -97,7 +97,7 @@ def block_html(meta, intro, tracks):
 <div class="diag dblock" id="b{esc(meta.get('id', ''))}">
   {player}
   <details class="block">
-    <summary><span class="fnl">{esc(meta.get('type', '') or 'Music')}</span><span class="bt">{esc(meta.get('title', ''))}</span></summary>
+    <summary><span class="bt">{esc(meta.get('title', ''))}</span><span class="fnl">{esc(meta.get('type', '') or 'Music')}</span></summary>
     <div class="body">
       <p class="intro">{esc(intro)}</p>
       {rows}

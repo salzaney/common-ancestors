@@ -102,3 +102,9 @@ details.block>summary small{display:block;font-weight:400;color:var(--soft);font
 .bch a{color:var(--ink);text-decoration:none}
 .blocks-only .bch{margin-top:72px}
 .blocks-only .bch:first-child{margin-top:8px}
+
+/* Logo */
+.brand{display:inline-flex;align-items:center;gap:.4em}
+.brand .logo{width:1.35em;height:1.35em;flex:none;color:#55544f}
+h1.brand{gap:.3em}
+h1.brand .logo{width:.9em;height:.9em}

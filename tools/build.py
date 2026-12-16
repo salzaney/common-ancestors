@@ -19,11 +19,12 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script>try{{var v=localStorage.getItem("ca-view")||(localStorage.getItem("ca-blocks")==="off"?"text":"both");document.documentElement.classList.add("v-"+v)}}catch(e){{document.documentElement.classList.add("v-both")}}</script>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a href="./">Common Ancestors</a>{right}</div></header>
+<header class="bar"><div class="wrap"><a class="brand" href="./"><svg class="logo" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="66" fill="none" stroke="currentColor" stroke-width="15"/><circle r="24" fill="currentColor"/><circle cx="46.7" cy="-46.7" r="24" fill="currentColor"/></svg>Common Ancestors</a>{right}</div></header>
 """
 
 VIEW = ('<div class="view" role="group" aria-label="View">'
@@ -196,7 +197,7 @@ def build_index(chapters, threads):
     page += f"""<main class="wrap">
   <section class="head">
     <p class="kicker">The Transatlantic Recombination</p>
-    <h1>Common Ancestors</h1>
+    <h1 class="brand"><svg class="logo" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="66" fill="none" stroke="currentColor" stroke-width="15"/><circle r="24" fill="currentColor"/><circle cx="46.7" cy="-46.7" r="24" fill="currentColor"/></svg>Common Ancestors</h1>
     <p class="meta">Published chapters</p>
   </section>
   <p class="step">Read by</p>

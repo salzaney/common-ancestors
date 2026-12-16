@@ -23,7 +23,9 @@
       "blocks/0203.md",
       "blocks/0204.md",
       "blocks/0205.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 3,
@@ -40,7 +42,9 @@
       "blocks/0304.md",
       "blocks/0305.md",
       "blocks/0306.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 4,
@@ -52,7 +56,9 @@
     "file": "chapters/04-parallel-evolution.md",
     "blocks": [
       "blocks/0401.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 5,
@@ -67,7 +73,9 @@
       "blocks/0502.md",
       "blocks/0503.md",
       "blocks/0504.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 6,
@@ -82,7 +90,9 @@
       "blocks/0602.md",
       "blocks/0603.md",
       "blocks/0604.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 7,
@@ -96,7 +106,9 @@
       "blocks/0701.md",
       "blocks/0702.md",
       "blocks/0703.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 8,
@@ -111,7 +123,9 @@
       "blocks/0802.md",
       "blocks/0803.md",
       "blocks/0804.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 9,
@@ -125,7 +139,9 @@
       "blocks/0901.md",
       "blocks/0902.md",
       "blocks/0903.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 10,
@@ -151,7 +167,9 @@
       "blocks/1103.md",
       "blocks/1104.md",
       "blocks/1105.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 12,
@@ -167,7 +185,9 @@
       "blocks/1203.md",
       "blocks/1204.md",
       "blocks/1205.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 13,
@@ -179,7 +199,9 @@
     "file": "chapters/13-ecological-succession.md",
     "blocks": [
       "blocks/1301.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 14,
@@ -206,7 +228,9 @@
       "blocks/1504.md",
       "blocks/1505.md",
       "blocks/1506.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 16,
@@ -224,7 +248,9 @@
       "blocks/1605.md",
       "blocks/1606.md",
       "blocks/1607.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 17,
@@ -239,7 +265,9 @@
       "blocks/1702.md",
       "blocks/1703.md",
       "blocks/1704.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 18,
@@ -254,7 +282,9 @@
       "blocks/1802.md",
       "blocks/1803.md",
       "blocks/1804.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 19,
@@ -270,7 +300,9 @@
       "blocks/1903.md",
       "blocks/1904.md",
       "blocks/1905.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 20,
@@ -288,7 +320,9 @@
       "blocks/2005.md",
       "blocks/2006.md",
       "blocks/2007.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 21,
@@ -304,7 +338,9 @@
       "blocks/2103.md",
       "blocks/2104.md",
       "blocks/2105.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 22,
@@ -320,7 +356,9 @@
       "blocks/2203.md",
       "blocks/2204.md",
       "blocks/2205.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 23,
@@ -338,7 +376,9 @@
       "blocks/2305.md",
       "blocks/2306.md",
       "blocks/2307.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 24,
@@ -354,7 +394,9 @@
       "blocks/2403.md",
       "blocks/2404.md",
       "blocks/2405.md"
-    ]
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-16"
   },
   {
     "num": 25,

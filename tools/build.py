@@ -25,20 +25,7 @@ HEAD = """<!DOCTYPE html>
 <header class="bar"><div class="wrap"><a href="./">Common Ancestors</a><span>{right}</span></div></header>
 """
 
-PLAYER_JS = """<script>
-document.querySelectorAll('details.block').forEach(function (d) {
-  d.addEventListener('toggle', function () {
-    var box = d.querySelector('.player');
-    if (!d.open || !box || box.firstChild || !d.dataset.list) return;
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(d.dataset.list);
-    f.title = 'Playlist';
-    f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
-    f.setAttribute('allowfullscreen', '');
-    box.appendChild(f);
-  });
-});
-</script>"""
+PLAYER_JS = ""
 
 
 def parse_block(text):
@@ -62,16 +49,23 @@ def block_html(meta, intro, tracks):
     rows = "".join(
         f'<div class="track"><h3>{esc(h)}</h3><p>{esc(b)}</p></div>' for h, b in tracks
     )
+    player = (
+        f'<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={lst}" '
+        f'title="{esc(meta.get("title", "Playlist"))}" loading="lazy" '
+        f'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
+        if lst else ""
+    )
     return f"""
-<details class="block" data-list="{lst}">
-  <summary><span>{esc(meta.get('title', ''))}<small>{esc(meta.get('type', ''))} · {len(tracks)} tracks</small></span></summary>
-  <div class="body">
-    <p class="intro"><b>{esc(meta.get('type', ''))} •</b> {esc(intro)}</p>
-    <div class="player"></div>
-    <p class="yt"><a href="https://www.youtube.com/playlist?list={lst}">Open the playlist on YouTube</a></p>
-    {rows}
-  </div>
-</details>
+<div class="diag">
+  {player}
+  <details class="block">
+    <summary><span>{esc(meta.get('title', ''))}</span></summary>
+    <div class="body">
+      <p class="intro"><b>{esc(meta.get('type', ''))} •</b> {esc(intro)}</p>
+      {rows}
+    </div>
+  </details>
+</div>
 """
 
 

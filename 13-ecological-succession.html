@@ -7,17 +7,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<script>try{if(localStorage.getItem("ca-blocks")==="off")document.documentElement.classList.add("noblocks")}catch(e){}</script>
+<script>try{var v=localStorage.getItem("ca-view")||(localStorage.getItem("ca-blocks")==="off"?"text":"both");document.documentElement.classList.add("v-"+v)}catch(e){document.documentElement.classList.add("v-both")}</script>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a href="./">Common Ancestors</a><span class="r"><button class="tog" type="button" data-tog aria-pressed="true">Blocks</button><a class="next" href="./">Contents</a></span></div></header>
+<header class="bar"><div class="wrap"><a href="./">Common Ancestors</a><a class="next" href="./">Contents</a></div></header>
 <main class="wrap">
   <section class="head">
     <p class="kicker">Chapter 13</p>
     <h1>Ecological Succession</h1>
     <p class="meta">1976–1983</p>
+    <div class="view" role="group" aria-label="View"><button type="button" data-view="both">Text and music</button><button type="button" data-view="text">Text</button><button type="button" data-view="music">Music</button></div>
   </section>
   <article class="prose">
+
 <div class="notes"><p><mark class="hl">Ecological succession is the slow replacement of one community of living things by another on the same ground. The textbook case is an abandoned farm in the North Carolina Piedmont. Grasses and weeds come first. Then pines, which grow fast in full sun and within a few decades close over the field. Pine seedlings need open light, and under their parents' canopy there isn't any. Oaks and hickories can sprout in the shade. So the pines, by thriving, build the very conditions that favor what will replace them. For years the young hardwoods wait in the understory. Then something brings the canopy down: a beetle outbreak, an ice storm, a hurricane. When Hurricane Fran tore through Duke Forest, ecologists who had been counting its trees for decades watched the hardwoods waiting underneath move up faster than before. The storm decided when. The pines had already decided who. Ecologists call this facilitation: a community remakes its ground, and the ground chooses someone else. Which leaves a question worth carrying. What does a thriving community build, without meaning to, for whoever comes after it?</mark></p>
 </div><hr />
 <h2>Channel One Studios • Kingston, Jamaica • 1976</h2>
@@ -131,12 +133,17 @@
 <script>window.CA_NUM=13;window.CA_THREADS=[{"id": "the-one", "name": "The One", "genres": "Jazz, funk and disco", "chapters": [1, 2, 3]}, {"id": "the-offbeat", "name": "The Offbeat", "genres": "Reggae", "chapters": [1, 2, 3, 5, 13]}, {"id": "the-long-straight", "name": "The Long Straight", "genres": "Krautrock, post-punk and synth-pop", "chapters": [1, 2, 3, 4]}, {"id": "the-straight-beat", "name": "The Straight Beat", "genres": "Disco, house, techno and drum and bass", "chapters": [1, 2, 3]}, {"id": "the-break", "name": "The Break", "genres": "Hip-hop", "chapters": [1, 2, 3]}];window.CA_SLUGS={"1": {"slug": "01-natural-selection", "title": "Natural Selection"}, "2": {"slug": "02-progenitors-1927-1949", "title": "Progenitors"}, "3": {"slug": "03-progenitors-1950-1972", "title": "Progenitors"}, "4": {"slug": "04-parallel-evolution", "title": "Parallel Evolution"}, "5": {"slug": "05-phenotypic-plasticity", "title": "Phenotypic Plasticity"}, "13": {"slug": "13-ecological-succession", "title": "Ecological Succession"}};</script>
 <script>
 (function(){
-  var root=document.documentElement;
-  function sync(){var off=root.classList.contains('noblocks');
-    document.querySelectorAll('[data-tog]').forEach(function(b){b.setAttribute('aria-pressed',off?'false':'true');b.textContent=off?'Blocks off':'Blocks on';});}
-  document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
-    root.classList.toggle('noblocks');try{localStorage.setItem('ca-blocks',root.classList.contains('noblocks')?'off':'on')}catch(e){}sync();});});
+  var root=document.documentElement, modes=['both','text','music'];
+  function cur(){for(var i=0;i<modes.length;i++)if(root.classList.contains('v-'+modes[i]))return modes[i];return 'both';}
+  function sync(){var c=cur();document.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===c);});}
+  document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){
+    modes.forEach(function(m){root.classList.remove('v-'+m)});root.classList.add('v-'+b.dataset.view);
+    try{localStorage.setItem('ca-view',b.dataset.view)}catch(e){}sync();});});
   sync();
+})();
+</script>
+<script>
+(function(){
   var T=window.CA_THREADS, num=window.CA_NUM, S=window.CA_SLUGS;
   if(!T||num===undefined)return;
   var id=new URLSearchParams(location.search).get('t'); if(!id)return;

@@ -20,24 +20,33 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<script>try{{if(localStorage.getItem("ca-blocks")==="off")document.documentElement.classList.add("noblocks")}}catch(e){{}}</script>
+<script>try{{var v=localStorage.getItem("ca-view")||(localStorage.getItem("ca-blocks")==="off"?"text":"both");document.documentElement.classList.add("v-"+v)}}catch(e){{document.documentElement.classList.add("v-both")}}</script>
 </head>
 <body>
 <header class="bar"><div class="wrap"><a href="./">Common Ancestors</a>{right}</div></header>
 """
 
-TOGGLE = '<button class="tog" type="button" data-tog aria-pressed="true">Blocks</button>'
+VIEW = ('<div class="view" role="group" aria-label="View">'
+        '<button type="button" data-view="both">Text and music</button>'
+        '<button type="button" data-view="text">Text</button>'
+        '<button type="button" data-view="music">Music</button></div>')
 
-# Blocks on/off, remembered per reader. Thread reading: ?t=<thread id> keeps
+VIEW_JS = """<script>
+(function(){
+  var root=document.documentElement, modes=['both','text','music'];
+  function cur(){for(var i=0;i<modes.length;i++)if(root.classList.contains('v-'+modes[i]))return modes[i];return 'both';}
+  function sync(){var c=cur();document.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===c);});}
+  document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){
+    modes.forEach(function(m){root.classList.remove('v-'+m)});root.classList.add('v-'+b.dataset.view);
+    try{localStorage.setItem('ca-view',b.dataset.view)}catch(e){}sync();});});
+  sync();
+})();
+</script>"""
+
+# Thread reading: ?t=<thread id> keeps
 # the reader on one thread, so Next follows that thread's order.
 PAGE_JS = """<script>
 (function(){
-  var root=document.documentElement;
-  function sync(){var off=root.classList.contains('noblocks');
-    document.querySelectorAll('[data-tog]').forEach(function(b){b.setAttribute('aria-pressed',off?'false':'true');b.textContent=off?'Blocks off':'Blocks on';});}
-  document.querySelectorAll('[data-tog]').forEach(function(b){b.addEventListener('click',function(){
-    root.classList.toggle('noblocks');try{localStorage.setItem('ca-blocks',root.classList.contains('noblocks')?'off':'on')}catch(e){}sync();});});
-  sync();
   var T=window.CA_THREADS, num=window.CA_NUM, S=window.CA_SLUGS;
   if(!T||num===undefined)return;
   var id=new URLSearchParams(location.search).get('t'); if(!id)return;
@@ -136,6 +145,7 @@ def build_chapter(ch, following):
             pos = len(body)
         body = body[:pos] + bh + body[pos:]
 
+    empty = '' if 'class="diag' in body else '<p class="musicempty">No music in this chapter.</p>'
     if following:
         label = f"Chapter {following['num']}: {following['title']}"
         right = f'<a class="next" href="{esc(following["slug"])}.html" title="{esc(label)}">Next →</a>'
@@ -143,19 +153,22 @@ def build_chapter(ch, following):
     else:
         right = '<a class="next" href="./">Contents</a>'
         bottom = '<a class="nextbtn" href="./">Back to contents</a>'
-    page = HEAD.format(title=f"{esc(ch['title'])} · Common Ancestors", right=f'<span class="r">{TOGGLE}{right}</span>')
+    page = HEAD.format(title=f"{esc(ch['title'])} · Common Ancestors", right=right)
     page += f"""<main class="wrap">
   <section class="head">
     <p class="kicker">Chapter {ch['num']}</p>
     <h1>{esc(ch['title'])}</h1>
     <p class="meta">{esc(ch['years'])}</p>
+    {VIEW}
   </section>
   <article class="prose">
+{empty}
 {body}
   </article>
   <nav class="pager">{bottom}</nav>
 </main>
 <script>window.CA_NUM={ch['num']};window.CA_THREADS={THREADS_JSON};window.CA_SLUGS={SLUGS_JSON};</script>
+{VIEW_JS}
 {PAGE_JS}
 </body>
 </html>
@@ -178,16 +191,6 @@ def build_index(chapters, threads):
         items = "".join(row(by[n], th["id"]) for n in nums)
         thr += (f'<section class="thread" id="{esc(th["id"])}"><h2>{esc(th["name"])}</h2>'
                 f'<p class="meta">{esc(th["genres"])}</p><ol class="toc">{items}</ol></section>')
-    blk = ""
-    for c in chapters:
-        rows = ""
-        for f in c.get("blocks", []):
-            meta, _, tracks = parse_block((ROOT / f).read_text())
-            rows += (f'<li><a href="blocks.html#b{esc(meta["id"])}"><span class="n">{esc(meta["id"])}</span><span>'
-                     f'<span class="t">{esc(meta.get("title", ""))}</span><span class="y">{esc(meta.get("type", ""))} · '
-                     f'{len(tracks)} tracks</span></span></a></li>')
-        if rows:
-            blk += f'<h2 class="bch">Chapter {c["num"]} · {esc(c["title"])}</h2><ol class="toc">{rows}</ol>'
     first = chapters[0]["slug"] if chapters else ""
     page = HEAD.format(title="Common Ancestors", right=f'<a class="next" href="{esc(first)}.html">Start →</a>')
     page += f"""<main class="wrap">
@@ -196,14 +199,15 @@ def build_index(chapters, threads):
     <h1>Common Ancestors</h1>
     <p class="meta">Published chapters</p>
   </section>
+  <p class="step">Read by</p>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" data-tab="chapters">Chapters</button>
     <button type="button" role="tab" data-tab="threads">Threads</button>
-    <button type="button" role="tab" data-tab="blocks">Blocks</button>
   </div>
+  <p class="step">Show</p>
+  {VIEW}
   <div class="panel" data-panel="chapters"><p class="lede">In the order the book is written: one evolutionary mechanism per chapter.</p><ol class="toc">{chap}</ol></div>
   <div class="panel" data-panel="threads"><p class="lede">Follow one lineage from its roots. Each thread is the same chapters, read in order, keeping only the ones that carry it.</p>{thr}</div>
-  <div class="panel" data-panel="blocks"><p class="lede">The listening blocks on their own, in chapter order. <a href="blocks.html">Open them all on one page</a>.</p>{blk}</div>
 </main>
 <script>
 (function(){{
@@ -212,40 +216,16 @@ def build_index(chapters, threads):
     panels.forEach(function(p){{p.hidden=p.dataset.panel!==n}});try{{localStorage.setItem('ca-tab',n)}}catch(e){{}}}}
   tabs.forEach(function(t){{t.addEventListener('click',function(){{show(t.dataset.tab);history.replaceState(null,'','#'+t.dataset.tab)}})}});
   var h=location.hash.slice(1),s=null;try{{s=localStorage.getItem('ca-tab')}}catch(e){{}}
-  var ids=['chapters','threads','blocks'];
+  var ids=['chapters','threads'];
   show(ids.indexOf(h)>=0?h:(document.getElementById(h)?'threads':(ids.indexOf(s)>=0?s:'chapters')));
   if(document.getElementById(h))document.getElementById(h).scrollIntoView();
 }})();
 </script>
+{VIEW_JS}
 </body>
 </html>
 """
     (ROOT / "index.html").write_text(page)
-
-
-def build_blocks_page(chapters):
-    out = ""
-    for c in chapters:
-        bl = ""
-        for f in c.get("blocks", []):
-            meta, intro, tracks = parse_block((ROOT / f).read_text())
-            bl += block_html(meta, intro, tracks).replace('<details class="block">', '<details class="block" open>', 1)
-        if bl:
-            out += (f'<h2 class="bch"><a href="{esc(c["slug"])}.html">Chapter {c["num"]} · {esc(c["title"])}</a>'
-                    f'<small>{esc(c["years"])}</small></h2>{bl}')
-    page = HEAD.format(title="Listening blocks · Common Ancestors", right='<a class="next" href="./#blocks">Contents</a>')
-    page += f"""<main class="wrap">
-  <section class="head">
-    <p class="kicker">Common Ancestors</p>
-    <h1>Listening blocks</h1>
-    <p class="meta">Every diagnostic block, in chapter order</p>
-  </section>
-  <article class="prose blocks-only">{out}</article>
-</main>
-</body>
-</html>
-"""
-    (ROOT / "blocks.html").write_text(page)
 
 
 if __name__ == "__main__":
@@ -256,5 +236,4 @@ if __name__ == "__main__":
     for i, ch in enumerate(chapters):
         build_chapter(ch, chapters[i + 1] if i + 1 < len(chapters) else None)
     build_index(chapters, threads)
-    build_blocks_page(chapters)
     print("built", [c["slug"] for c in chapters])

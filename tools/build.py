@@ -22,7 +22,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header class="bar"><div class="wrap"><a href="./">Common Ancestors</a><span>{right}</span></div></header>
+<header class="bar"><div class="wrap"><a href="./">Common Ancestors</a>{right}</div></header>
 """
 
 PLAYER_JS = ""
@@ -69,7 +69,7 @@ def block_html(meta, intro, tracks):
 """
 
 
-def build_chapter(ch):
+def build_chapter(ch, following):
     md = (ROOT / ch["file"]).read_text()
     body = markdown.markdown(md, extensions=["extra"])
 
@@ -78,6 +78,7 @@ def build_chapter(ch):
     first = min(cuts) if cuts else 0
     notes, rest = body[:first], body[first:]
     notes = re.sub(r"<p><em>(.*?)</em></p>", r"<p>\1</p>", notes, flags=re.S)
+    notes = re.sub(r"<p>(.*?)</p>", r'<p><mark class="hl">\1</mark></p>', notes, flags=re.S)
     body = f'<div class="notes">{notes}</div>{rest}'
 
     def video(m):
@@ -110,7 +111,14 @@ def build_chapter(ch):
             pos = len(body)
         body = body[:pos] + bh + body[pos:]
 
-    page = HEAD.format(title=f"{esc(ch['title'])} · Common Ancestors", right=f"Published {esc(ch['version'])}")
+    if following:
+        label = f"Chapter {following['num']}: {following['title']}"
+        right = f'<a class="next" href="{esc(following["slug"])}.html" title="{esc(label)}">Next →</a>'
+        bottom = f'<a class="nextbtn" href="{esc(following["slug"])}.html">Next <span>{esc(label)}</span></a>'
+    else:
+        right = '<a class="next" href="./">Contents</a>'
+        bottom = '<a class="nextbtn" href="./">Back to contents</a>'
+    page = HEAD.format(title=f"{esc(ch['title'])} · Common Ancestors", right=right)
     page += f"""<main class="wrap">
   <section class="head">
     <p class="kicker">Chapter {ch['num']}</p>
@@ -120,6 +128,7 @@ def build_chapter(ch):
   <article class="prose">
 {body}
   </article>
+  <nav class="pager">{bottom}</nav>
 </main>
 {PLAYER_JS}
 </body>
@@ -134,7 +143,8 @@ def build_index(chapters):
         f'<span class="t">{esc(c["title"])}</span><span class="y">{esc(c["years"])} · {esc(c["version"])}</span></span></a></li>'
         for c in chapters
     )
-    page = HEAD.format(title="Common Ancestors", right="Reader preview")
+    first = chapters[0]["slug"] if chapters else ""
+    page = HEAD.format(title="Common Ancestors", right=f'<a class="next" href="{esc(first)}.html">Start →</a>')
     page += f"""<main class="wrap">
   <section class="head">
     <p class="kicker">The Transatlantic Recombination</p>
@@ -151,7 +161,7 @@ def build_index(chapters):
 
 if __name__ == "__main__":
     chapters = json.loads((ROOT / "chapters.json").read_text())
-    for ch in chapters:
-        build_chapter(ch)
+    for i, ch in enumerate(chapters):
+        build_chapter(ch, chapters[i + 1] if i + 1 < len(chapters) else None)
     build_index(chapters)
     print("built", [c["slug"] for c in chapters])

@@ -128,6 +128,48 @@
     ]
   },
   {
+    "num": 10,
+    "slug": "10-transmission-bias",
+    "title": "Transmission Bias",
+    "years": "1977–1983",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/10-transmission-bias.md",
+    "blocks": []
+  },
+  {
+    "num": 11,
+    "slug": "11-saltation",
+    "title": "Saltation",
+    "years": "1974–1983",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/11-saltation.md",
+    "blocks": [
+      "blocks/1101.md",
+      "blocks/1102.md",
+      "blocks/1103.md",
+      "blocks/1104.md",
+      "blocks/1105.md"
+    ]
+  },
+  {
+    "num": 12,
+    "slug": "12-local-adaptation",
+    "title": "Local Adaptation",
+    "years": "1974–1981",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/12-local-adaptation.md",
+    "blocks": [
+      "blocks/1201.md",
+      "blocks/1202.md",
+      "blocks/1203.md",
+      "blocks/1204.md",
+      "blocks/1205.md"
+    ]
+  },
+  {
     "num": 13,
     "slug": "13-ecological-succession",
     "title": "Ecological Succession",
@@ -137,6 +179,33 @@
     "file": "chapters/13-ecological-succession.md",
     "blocks": [
       "blocks/1301.md"
+    ]
+  },
+  {
+    "num": 14,
+    "slug": "14-preadaptation",
+    "title": "Preadaptation",
+    "years": "1980–1984",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/14-preadaptation.md",
+    "blocks": []
+  },
+  {
+    "num": 15,
+    "slug": "15-divergence",
+    "title": "Divergence",
+    "years": "1982–1987",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/15-divergence.md",
+    "blocks": [
+      "blocks/1501.md",
+      "blocks/1502.md",
+      "blocks/1503.md",
+      "blocks/1504.md",
+      "blocks/1505.md",
+      "blocks/1506.md"
     ]
   }
 ]

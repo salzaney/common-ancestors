@@ -121,6 +121,10 @@ def build_chapter(ch, following):
         return (f'<div class="diag"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" '
                 f'title="Video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>')
     body = re.sub(r"<p>\s*https?://(?:youtu\.be/|www\.youtube\.com/watch\?v=)([\w-]{11})[^<\s]*\s*</p>", video, body)
+    def playlist(m):
+        return (f'<div class="diag"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={m.group(1)}" '
+                f'title="Playlist" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>')
+    body = re.sub(r"<p>\s*https?://(?:www\.)?youtube\.com/playlist\?list=([\w-]+)[^<\s]*\s*</p>", playlist, body)
 
     # Each block closes the section whose heading contains its `after` words.
     for f in ch.get("blocks", []):

@@ -289,5 +289,91 @@
       "blocks/2006.md",
       "blocks/2007.md"
     ]
+  },
+  {
+    "num": 21,
+    "slug": "21-reticulate-evolution",
+    "title": "Reticulate Evolution",
+    "years": "1987–1994",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/21-reticulate-evolution.md",
+    "blocks": [
+      "blocks/2101.md",
+      "blocks/2102.md",
+      "blocks/2103.md",
+      "blocks/2104.md",
+      "blocks/2105.md"
+    ]
+  },
+  {
+    "num": 22,
+    "slug": "22-inheritance",
+    "title": "Inheritance",
+    "years": "1987–1994",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/22-inheritance.md",
+    "blocks": [
+      "blocks/2201.md",
+      "blocks/2202.md",
+      "blocks/2203.md",
+      "blocks/2204.md",
+      "blocks/2205.md"
+    ]
+  },
+  {
+    "num": 23,
+    "slug": "23-niche-partitioning",
+    "title": "Niche Partitioning",
+    "years": "1988–1994",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/23-niche-partitioning.md",
+    "blocks": [
+      "blocks/2301.md",
+      "blocks/2302.md",
+      "blocks/2303.md",
+      "blocks/2304.md",
+      "blocks/2305.md",
+      "blocks/2306.md",
+      "blocks/2307.md"
+    ]
+  },
+  {
+    "num": 24,
+    "slug": "24-symbiosis",
+    "title": "Symbiosis",
+    "years": "1989–1994",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/24-symbiosis.md",
+    "blocks": [
+      "blocks/2401.md",
+      "blocks/2402.md",
+      "blocks/2403.md",
+      "blocks/2404.md",
+      "blocks/2405.md"
+    ]
+  },
+  {
+    "num": 25,
+    "slug": "25-perpetuity",
+    "title": "Perpetuity",
+    "years": "Epilogue",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/25-perpetuity.md",
+    "blocks": []
+  },
+  {
+    "num": 26,
+    "slug": "26-about-this-book",
+    "title": "About This Book",
+    "years": "Afterword",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/26-about-this-book.md",
+    "blocks": []
   }
 ]

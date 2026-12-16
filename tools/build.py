@@ -24,12 +24,12 @@ HEAD = """<!DOCTYPE html>
 <script>try{{var v=localStorage.getItem("ca-view")||(localStorage.getItem("ca-blocks")==="off"?"text":"both");document.documentElement.classList.add("v-"+v)}}catch(e){{document.documentElement.classList.add("v-both")}}</script>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a class="brand" href="./"><svg class="logo" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="66" fill="none" stroke="currentColor" stroke-width="15"/><circle r="24" fill="currentColor"/><circle cx="46.7" cy="-46.7" r="24" fill="currentColor"/></svg>Common Ancestors</a>{right}</div></header>
+<header class="bar"><div class="wrap"><a class="brand" href="./"><svg class="logo" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="66" fill="none" stroke="currentColor" stroke-width="15"/><circle r="24" fill="currentColor"/><circle cx="46.7" cy="-46.7" r="24" fill="currentColor"/></svg><span class="bt-name">Common Ancestors</span></a>{right}</div></header>
 """
 
 VIEW = ('<div class="view" role="group" aria-label="View">'
-        '<button type="button" data-view="both">Text and music</button>'
         '<button type="button" data-view="text">Text</button>'
+        '<button type="button" data-view="both">Text &amp; Music</button>'
         '<button type="button" data-view="music">Music</button></div>')
 
 VIEW_JS = """<script>
@@ -160,13 +160,12 @@ def build_chapter(ch, following):
     else:
         right = '<a class="next" href="./">Contents</a>'
         bottom = '<a class="nextbtn" href="./">Back to contents</a>'
-    page = HEAD.format(title=f"{esc(ch['title'])} · Common Ancestors", right=right)
+    page = HEAD.format(title=f"{esc(ch['title'])} · Common Ancestors", right=f'<div class="barr">{VIEW}{right}</div>')
     page += f"""<main class="wrap">
   <section class="head">
     <p class="kicker">Chapter {ch['num']}</p>
     <h1>{esc(ch['title'])}</h1>
     <p class="meta">{esc(ch['years'])}</p>
-    {VIEW}
   </section>
   <article class="prose">
 {empty}

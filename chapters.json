@@ -1,60 +1,72 @@
 [
   {
-    "num": 0,
-    "slug": "00-natural-selection",
+    "num": 1,
+    "slug": "01-natural-selection",
     "title": "Natural Selection",
     "years": "Introduction",
     "version": "v1",
     "published": "2026-12-15",
-    "file": "chapters/00-natural-selection.md",
+    "file": "chapters/01-natural-selection.md",
     "blocks": []
   },
   {
-    "num": 1,
-    "slug": "01-progenitors-1927-1949",
+    "num": 2,
+    "slug": "02-progenitors-1927-1949",
     "title": "Progenitors",
     "years": "1927–1949",
     "version": "v1",
     "published": "2026-12-15",
-    "file": "chapters/01-progenitors-1927-1949.md",
-    "blocks": [
-      "blocks/0101.md",
-      "blocks/0102.md",
-      "blocks/0103.md",
-      "blocks/0104.md",
-      "blocks/0105.md"
-    ]
-  },
-  {
-    "num": 2,
-    "slug": "02-progenitors-1950-1972",
-    "title": "Progenitors",
-    "years": "1950–1972",
-    "version": "v1",
-    "published": "2026-12-15",
-    "file": "chapters/02-progenitors-1950-1972.md",
+    "file": "chapters/02-progenitors-1927-1949.md",
     "blocks": [
       "blocks/0201.md",
       "blocks/0202.md",
       "blocks/0203.md",
       "blocks/0204.md",
-      "blocks/0205.md",
-      "blocks/0206.md"
+      "blocks/0205.md"
+    ]
+  },
+  {
+    "num": 3,
+    "slug": "03-progenitors-1950-1972",
+    "title": "Progenitors",
+    "years": "1950–1972",
+    "version": "v1",
+    "published": "2026-12-15",
+    "file": "chapters/03-progenitors-1950-1972.md",
+    "blocks": [
+      "blocks/0301.md",
+      "blocks/0302.md",
+      "blocks/0303.md",
+      "blocks/0304.md",
+      "blocks/0305.md",
+      "blocks/0306.md"
     ]
   },
   {
     "num": 4,
-    "slug": "04-phenotypic-plasticity",
+    "slug": "04-parallel-evolution",
+    "title": "Parallel Evolution",
+    "years": "1970–1972",
+    "version": "v1",
+    "published": "2026-12-15",
+    "file": "chapters/04-parallel-evolution.md",
+    "blocks": [
+      "blocks/0401.md"
+    ]
+  },
+  {
+    "num": 5,
+    "slug": "05-phenotypic-plasticity",
     "title": "Phenotypic Plasticity",
     "years": "1964–1977",
     "version": "v1",
     "published": "2026-12-15",
-    "file": "chapters/04-phenotypic-plasticity.md",
+    "file": "chapters/05-phenotypic-plasticity.md",
     "blocks": [
-      "blocks/0401.md",
-      "blocks/0402.md",
-      "blocks/0403.md",
-      "blocks/0404.md"
+      "blocks/0501.md",
+      "blocks/0502.md",
+      "blocks/0503.md",
+      "blocks/0504.md"
     ]
   },
   {

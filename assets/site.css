@@ -13,7 +13,7 @@ a{color:var(--accent)}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px}
 
 /* site bar */
-.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule);font:14px/1.4 var(--sans)}
+.bar{position:sticky;top:0;z-index:10;background:#f6f6f7;border-bottom:1px solid var(--rule);font:14px/1.4 var(--sans)}
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px;gap:12px}
 .bar a{color:var(--ink);text-decoration:none;font-weight:600}
 .bar .next{font-weight:600;color:var(--accent)}

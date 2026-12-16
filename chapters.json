@@ -1,5 +1,48 @@
 [
   {
+    "num": 0,
+    "slug": "00-natural-selection",
+    "title": "Natural Selection",
+    "years": "Introduction",
+    "version": "v1",
+    "published": "2026-12-15",
+    "file": "chapters/00-natural-selection.md",
+    "blocks": []
+  },
+  {
+    "num": 1,
+    "slug": "01-progenitors-1927-1949",
+    "title": "Progenitors",
+    "years": "1927–1949",
+    "version": "v1",
+    "published": "2026-12-15",
+    "file": "chapters/01-progenitors-1927-1949.md",
+    "blocks": [
+      "blocks/0101.md",
+      "blocks/0102.md",
+      "blocks/0103.md",
+      "blocks/0104.md",
+      "blocks/0105.md"
+    ]
+  },
+  {
+    "num": 2,
+    "slug": "02-progenitors-1950-1972",
+    "title": "Progenitors",
+    "years": "1950–1972",
+    "version": "v1",
+    "published": "2026-12-15",
+    "file": "chapters/02-progenitors-1950-1972.md",
+    "blocks": [
+      "blocks/0201.md",
+      "blocks/0202.md",
+      "blocks/0203.md",
+      "blocks/0204.md",
+      "blocks/0205.md",
+      "blocks/0206.md"
+    ]
+  },
+  {
     "num": 4,
     "slug": "04-phenotypic-plasticity",
     "title": "Phenotypic Plasticity",

@@ -80,11 +80,27 @@ def build_chapter(ch):
     notes = re.sub(r"<p><em>(.*?)</em></p>", r"<p>\1</p>", notes, flags=re.S)
     body = f'<div class="notes">{notes}</div>{rest}'
 
+    def video(m):
+        vid = m.group(1)
+        return (f'<div class="diag"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" '
+                f'title="Video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>')
+    body = re.sub(r"<p>\s*https?://(?:youtu\.be/|www\.youtube\.com/watch\?v=)([\w-]{11})[^<\s]*\s*</p>", video, body)
+
     # Each block closes the section whose heading contains its `after` words.
     for f in ch.get("blocks", []):
         meta, intro, tracks = parse_block((ROOT / f).read_text())
         bh = block_html(meta, intro, tracks)
         after = meta.get("after", "")
+        anchor = meta.get("anchor", "")
+        if anchor:
+            hit = None
+            for pm in re.finditer(r"<p>(.*?)</p>", body, re.S):
+                txt = html.unescape(re.sub(r"<[^>]+>", "", pm.group(1)))
+                if txt.strip().startswith(anchor[:40]):
+                    hit = pm
+            if hit:
+                body = body[:hit.end()] + bh + body[hit.end():]
+                continue
         heads = [m for m in re.finditer(r"<h2>(.*?)</h2>", body) if after and after in html.unescape(m.group(1))]
         if heads:
             start = heads[0].end()

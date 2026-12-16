@@ -194,8 +194,8 @@ def build_index(chapters, threads):
     for th in threads:
         nums = [n for n in th["chapters"] if n in by]
         items = "".join(row(by[n], th["id"]) for n in nums)
-        thr += (f'<section class="thread" id="{esc(th["id"])}"><h2>{esc(th["name"])}</h2>'
-                f'<p class="meta">{esc(th["genres"])}</p><ol class="toc">{items}</ol></section>')
+        thr += (f'<details class="thread" id="{esc(th["id"])}"><summary><h2>{esc(th["name"])}</h2>'
+                f'<p class="meta">{esc(th["genres"])} · {len(nums)} chapters</p></summary><ol class="toc">{items}</ol></details>')
     first = chapters[0]["slug"] if chapters else ""
     page = HEAD.format(title="Common Ancestors", right=f'<a class="next" href="{esc(first)}.html">Start →</a>')
     page += f"""<main class="wrap">

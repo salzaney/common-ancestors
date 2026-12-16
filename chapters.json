@@ -207,5 +207,87 @@
       "blocks/1505.md",
       "blocks/1506.md"
     ]
+  },
+  {
+    "num": 16,
+    "slug": "16-adaptation",
+    "title": "Adaptation",
+    "years": "1980–1987",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/16-adaptation.md",
+    "blocks": [
+      "blocks/1601.md",
+      "blocks/1602.md",
+      "blocks/1603.md",
+      "blocks/1604.md",
+      "blocks/1605.md",
+      "blocks/1606.md",
+      "blocks/1607.md"
+    ]
+  },
+  {
+    "num": 17,
+    "slug": "17-codification",
+    "title": "Codification",
+    "years": "1983–1988",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/17-codification.md",
+    "blocks": [
+      "blocks/1701.md",
+      "blocks/1702.md",
+      "blocks/1703.md",
+      "blocks/1704.md"
+    ]
+  },
+  {
+    "num": 18,
+    "slug": "18-introgression",
+    "title": "Introgression",
+    "years": "1987–1989",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/18-introgression.md",
+    "blocks": [
+      "blocks/1801.md",
+      "blocks/1802.md",
+      "blocks/1803.md",
+      "blocks/1804.md"
+    ]
+  },
+  {
+    "num": 19,
+    "slug": "19-backcross",
+    "title": "Backcross",
+    "years": "1985–1991",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/19-backcross.md",
+    "blocks": [
+      "blocks/1901.md",
+      "blocks/1902.md",
+      "blocks/1903.md",
+      "blocks/1904.md",
+      "blocks/1905.md"
+    ]
+  },
+  {
+    "num": 20,
+    "slug": "20-adaptive-radiation",
+    "title": "Adaptive Radiation",
+    "years": "1988–1992",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/20-adaptive-radiation.md",
+    "blocks": [
+      "blocks/2001.md",
+      "blocks/2002.md",
+      "blocks/2003.md",
+      "blocks/2004.md",
+      "blocks/2005.md",
+      "blocks/2006.md",
+      "blocks/2007.md"
+    ]
   }
 ]

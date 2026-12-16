@@ -18,7 +18,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Jost:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script>try{{var v=localStorage.getItem("ca-view")||(localStorage.getItem("ca-blocks")==="off"?"text":"both");document.documentElement.classList.add("v-"+v)}}catch(e){{document.documentElement.classList.add("v-both")}}</script>
@@ -113,8 +113,7 @@ def build_chapter(ch, following):
     first = min(cuts) if cuts else 0
     notes, rest = body[:first], body[first:]
     notes = re.sub(r"<p><em>(.*?)</em></p>", r"<p>\1</p>", notes, flags=re.S)
-    notes = re.sub(r"<p>(.*?)</p>", r'<p><mark class="hl">\1</mark></p>', notes, flags=re.S)
-    body = f'<div class="notes">{notes}</div>{rest}'
+    body = (f'<div class="notes"><p class="fnl">Field notes</p>{notes}</div>{rest}') if notes.strip() else rest
 
     def video(m):
         vid = m.group(1)

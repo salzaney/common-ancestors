@@ -30,9 +30,11 @@ a{color:var(--accent)}
 .prose h2{font:700 28px/1.2 var(--serif);color:var(--ink);margin:120px 0 24px}
 @media (max-width:600px){.prose h2{font-size:24px;margin-top:96px}}
 .prose hr{display:none}
-.prose .notes p{font-style:normal;line-height:1.85;font-size:1.12em}
+.prose .notes{background:#f5f2ec;border-radius:4px;padding:18px 20px;margin:0 0 32px}
+.prose .notes p{font:400 16px/1.65 Jost,system-ui,sans-serif;color:#2b2620;margin:0 0 .6em}
+.prose .notes p:last-child{margin-bottom:0}
+.prose .notes .fnl{font:600 11px/1 Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a8b74;margin:0 0 10px}
 .hl{background:linear-gradient(transparent 22%,#fbf6d3 22%,#fbf6d3 88%,transparent 88%);color:#000;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.prose .notes{margin-bottom:8px}
 .prose .notes em{font-style:normal}
 
 /* diagnostic block */

@@ -70,6 +70,64 @@
     ]
   },
   {
+    "num": 6,
+    "slug": "06-convergent-speciation",
+    "title": "Convergent Speciation",
+    "years": "1970–1975",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/06-convergent-speciation.md",
+    "blocks": [
+      "blocks/0601.md",
+      "blocks/0602.md",
+      "blocks/0603.md",
+      "blocks/0604.md"
+    ]
+  },
+  {
+    "num": 7,
+    "slug": "07-vertical-transmission",
+    "title": "Vertical Transmission",
+    "years": "1973–1977",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/07-vertical-transmission.md",
+    "blocks": [
+      "blocks/0701.md",
+      "blocks/0702.md",
+      "blocks/0703.md"
+    ]
+  },
+  {
+    "num": 8,
+    "slug": "08-horizontal-gene-transfer",
+    "title": "Horizontal Gene Transfer",
+    "years": "1973–1977",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/08-horizontal-gene-transfer.md",
+    "blocks": [
+      "blocks/0801.md",
+      "blocks/0802.md",
+      "blocks/0803.md",
+      "blocks/0804.md"
+    ]
+  },
+  {
+    "num": 9,
+    "slug": "09-population-bottleneck",
+    "title": "Population Bottleneck",
+    "years": "1976–1979",
+    "version": "v1",
+    "published": "2026-12-16",
+    "file": "chapters/09-population-bottleneck.md",
+    "blocks": [
+      "blocks/0901.md",
+      "blocks/0902.md",
+      "blocks/0903.md"
+    ]
+  },
+  {
     "num": 13,
     "slug": "13-ecological-succession",
     "title": "Ecological Succession",

@@ -151,7 +151,14 @@
     "version": "v1",
     "published": "2026-12-16",
     "file": "chapters/10-transmission-bias.md",
-    "blocks": []
+    "blocks": [
+      "blocks/1001.md",
+      "blocks/1002.md",
+      "blocks/1003.md",
+      "blocks/1004.md"
+    ],
+    "music_version": "v1",
+    "music_published": "2026-12-17"
   },
   {
     "num": 11,

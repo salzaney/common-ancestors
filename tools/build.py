@@ -69,6 +69,10 @@ PAGE_JS = """<script>
 </script>"""
 
 
+def nq(t):
+    return t.translate(str.maketrans({'\u2019':"'",'\u2018':"'",'\u201c':'"','\u201d':'"'}))
+
+
 def parse_block(text):
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
     meta = {}
@@ -143,7 +147,7 @@ def build_chapter(ch, following):
             hit = None
             for pm in re.finditer(r"<p>(.*?)</p>", body, re.S):
                 txt = html.unescape(re.sub(r"<[^>]+>", "", pm.group(1)))
-                if txt.strip().startswith(anchor[:40]):
+                if nq(txt.strip()).startswith(nq(anchor[:40])):
                     hit = pm
             if hit:
                 body = body[:hit.end()] + bh + body[hit.end():]
